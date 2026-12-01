@@ -3,8 +3,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from database import get_session
-from models import IdeaDB
-from schemas import Idea, IdeaOut
+from models import IdeaDB, CoupleDB
+from schemas import IdeaCreate, IdeaOut, IdeaUpdate
 
 
 router = APIRouter(prefix = "/ideas", tags = ["ideas"])
@@ -16,8 +16,11 @@ def list_ideas(session: Session = Depends(get_session)):
 
 
 @router.post("", status_code= 201, response_model = IdeaOut)
-def create_idea(idea : Idea, session : Session = Depends(get_session)):
-    new = IdeaDB(title = idea.title)
+def create_idea(idea : IdeaCreate, session : Session = Depends(get_session)):
+    couple = session.get(CoupleDB, idea.couple_id)
+    if couple is None:
+        raise HTTPException(404, detail= "Такой пары пока  нет")
+    new = IdeaDB(title = idea.title,  couple_id = idea.couple_id)
     session.add(new)
     session.commit()
     return  new
@@ -39,17 +42,15 @@ def delete_idea(idea_id: int, session : Session = Depends(get_session)):
     idea_del = session.get(IdeaDB, idea_id)
     if idea_del is None:
         raise HTTPException(status_code=404, detail = "Удаление невозможно, такой идеи нет")
-    deleted_obj = {"id" : idea_del.id , "title" : idea_del.title}
     session.delete(idea_del)
     session.commit()
-    return deleted_obj
+    return idea_del
 
 @router.put("/{idea_id}", response_model = IdeaOut)
-def update_idea(idea_id : int, new_idea : Idea, session : Session = Depends(get_session)): 
+def update_idea(idea_id : int, new_idea : IdeaUpdate, session : Session = Depends(get_session)): 
     idea = session.get(IdeaDB, idea_id)
     if idea is None:
         raise HTTPException(status_code = 404, detail = 'Такого айди нет, изменить нельзя')
     idea.title  = new_idea.title
     session.commit()
     return idea
-

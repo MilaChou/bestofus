@@ -4,6 +4,7 @@ import models  # не удалять: регистрирует таблицы в
 
 from routers import ideas
 from routers import goals
+from routers import couples
 
 
 Base.metadata.create_all(engine)
@@ -11,4 +12,5 @@ Base.metadata.create_all(engine)
 app = FastAPI()
 app.include_router(ideas.router)
 app.include_router(goals.router)
+app.include_router(couples.router)
 
