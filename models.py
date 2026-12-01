@@ -3,7 +3,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
 
-print("[models.py] файл выполняется")
 
 class IdeaDB(Base):
     __tablename__ = "ideas"

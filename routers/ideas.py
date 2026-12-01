@@ -6,15 +6,12 @@ from database import get_session
 from models import IdeaDB
 from schemas import Idea, IdeaOut
 
-print("[routers/ideas.py] файл выполняется")
 
 router = APIRouter(prefix = "/ideas", tags = ["ideas"])
 
 @router.get("", response_model=list[IdeaOut])
 def list_ideas(session: Session = Depends(get_session)):
-    print("1) энпоинт начал работу")
     rows = session.scalars(select(IdeaDB)).all()
-    print("2) достали из базы:", len(rows), "шт.")
     return rows
 
 
@@ -35,7 +32,6 @@ def get_idea(idea_id : int, session : Session = Depends(get_session)):
     idea = session.get(IdeaDB, idea_id)
     if idea is None:
         raise HTTPException(404, detail= "такого айди нет")
-    print("[endpoint] возвращаю объект:", type(idea))
     return  idea
 
 @router.delete("/{idea_id}", response_model=IdeaOut)

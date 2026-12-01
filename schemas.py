@@ -1,6 +1,5 @@
 from pydantic import BaseModel, ConfigDict
 
-print("[schemas.py] файл выполняется")
 
 class Idea(BaseModel):
     title: str

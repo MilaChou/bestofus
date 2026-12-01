@@ -16,13 +16,11 @@ def create_goal(goal : GoalCreate, session : Session = Depends(get_session)):
     return new
 
 @router.get("", response_model=list[GoalOut])
-def list_goals(session : Session = Depends(get_session)):
-    rows = session.scalars(select(GoalDB)).all()
-    return rows
-
-@router.get('/active', response_model = list[GoalOut])
-def active_goals(session : Session = Depends(get_session)):
-    rows =  session.scalars(select(GoalDB).where(GoalDB.is_done == True)).all()
+def list_goals(is_done: bool | None = None, session : Session = Depends(get_session)):
+    stmt = select(GoalDB)
+    if is_done is not None:
+        stmt = stmt.where(GoalDB.is_done == is_done)
+    rows = session.scalars(stmt).all()
     return rows
 
 @router.get('/{goal_id}', response_model=GoalOut)

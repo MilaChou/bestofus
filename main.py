@@ -6,7 +6,6 @@ from routers import ideas
 from routers import goals
 
 
-print("[main.py] Base знает таблицы:", list(Base.metadata.tables.keys()))
 Base.metadata.create_all(engine)
 
 app = FastAPI()
