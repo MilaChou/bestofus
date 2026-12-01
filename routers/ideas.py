@@ -19,7 +19,7 @@ def list_ideas(session: Session = Depends(get_session)):
 def create_idea(idea : IdeaCreate, session : Session = Depends(get_session)):
     couple = session.get(CoupleDB, idea.couple_id)
     if couple is None:
-        raise HTTPException(404, detail= "Такой пары пока  нет")
+        raise HTTPException(404, detail= "Пара не найдена")
     new = IdeaDB(title = idea.title,  couple_id = idea.couple_id)
     session.add(new)
     session.commit()

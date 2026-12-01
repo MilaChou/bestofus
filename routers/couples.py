@@ -25,7 +25,7 @@ def get_couple(couple_id : int, session : Session = Depends(get_session)):
 def couple_ideas(couple_id : int,  session : Session = Depends(get_session)):
     couple = session.get(CoupleDB, couple_id)
     if couple is None:
-        raise HTTPException(status_code = 404, detail = 'Такого пары нет')
+        raise HTTPException(status_code = 404, detail = 'Пара не найдена')
     return couple.ideas
 
 
@@ -33,7 +33,7 @@ def couple_ideas(couple_id : int,  session : Session = Depends(get_session)):
 def couple_goals(couple_id : int,  session : Session = Depends(get_session)):
     couple = session.get(CoupleDB, couple_id)
     if couple is None:
-        raise HTTPException(status_code = 404, detail = 'Такого пары нет')
+        raise HTTPException(status_code = 404, detail = 'Пара не найдена')
     return couple.goals
 
 

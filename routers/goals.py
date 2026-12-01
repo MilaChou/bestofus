@@ -12,7 +12,7 @@ router = APIRouter(prefix="/goals", tags = ["goals"])
 def create_goal(goal : GoalCreate, session : Session = Depends(get_session)):
     couple = session.get(CoupleDB, goal.couple_id)
     if couple is None:
-        raise HTTPException(404, detail= "Такой пары пока  нет")
+        raise HTTPException(404, detail= "Пара не найдена")
     new = GoalDB(title = goal.title, description = goal.description, couple_id = goal.couple_id)
     session.add(new)
     session.commit()
