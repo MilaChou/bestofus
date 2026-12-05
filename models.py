@@ -15,7 +15,7 @@ class IdeaDB(Base):
     __tablename__ = "ideas"
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
-    couple_id: Mapped[int] = mapped_column(ForeignKey("couples.id"))
+    couple_id: Mapped[int] = mapped_column(ForeignKey("couples.id"), index=True)
 
     couple: Mapped["CoupleDB"] = relationship(back_populates = "ideas")
 
@@ -27,6 +27,6 @@ class GoalDB(Base):
     title: Mapped[str] = mapped_column(String(200))
     description: Mapped[str | None] = mapped_column(String(1000), default = None)
     is_done: Mapped[bool] = mapped_column(default = False)
-    couple_id: Mapped[int] = mapped_column(ForeignKey("couples.id"))
+    couple_id: Mapped[int] = mapped_column(ForeignKey("couples.id"), index=True)
 
     couple: Mapped["CoupleDB"] = relationship(back_populates = "goals")
